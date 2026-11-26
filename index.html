@@ -1,672 +1,457 @@
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>A Little Surprise for Krisha ✨</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
-      background: linear-gradient(
-        135deg,
-        #ffe1ec,
-        #e8ddff,
-        #d9f6ff,
-        #fff0d9
-      );
-      color: #4b4055;
-    }
-
-    /* =========================
-       FLOATING BACKGROUND
-       ========================= */
-
-    .bubble {
-      position: fixed;
-      border-radius: 50%;
-      opacity: 0.45;
-      filter: blur(2px);
-      animation: float 8s infinite ease-in-out;
-      z-index: 0;
-    }
-
-    .bubble:nth-child(1) {
-      width: 130px;
-      height: 130px;
-      background: #ffafd0;
-      top: 8%;
-      left: 4%;
-    }
-
-    .bubble:nth-child(2) {
-      width: 100px;
-      height: 100px;
-      background: #b9adff;
-      top: 60%;
-      right: 6%;
-      animation-delay: 2s;
-    }
-
-    .bubble:nth-child(3) {
-      width: 80px;
-      height: 80px;
-      background: #9fe7ff;
-      bottom: 5%;
-      left: 15%;
-      animation-delay: 4s;
-    }
-
-    .bubble:nth-child(4) {
-      width: 60px;
-      height: 60px;
-      background: #ffd29e;
-      top: 30%;
-      right: 20%;
-      animation-delay: 1s;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) translateX(0);
-      }
-
-      50% {
-        transform: translateY(-30px) translateX(18px);
-      }
-    }
-
-    /* =========================
-       MAIN CONTAINER
-       ========================= */
-
-    .container {
-      position: relative;
-      z-index: 2;
-      width: 90%;
-      max-width: 850px;
-      margin: auto;
-      padding: 50px 0;
-      text-align: center;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-
-      border: 1px solid rgba(255, 255, 255, 0.8);
-
-      border-radius: 32px;
-
-      padding: 55px 30px;
-
-      box-shadow:
-        0 20px 60px rgba(100, 80, 130, 0.15);
-
-      animation: appear 1.2s ease;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(35px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* =========================
-       TEXT
-       ========================= */
-
-    .sparkle {
-      font-size: 38px;
-      animation: sparkle 2s infinite;
-    }
-
-    @keyframes sparkle {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 0.7;
-      }
-
-      50% {
-        transform: scale(1.25);
-        opacity: 1;
-      }
-    }
-
-    .small {
-      font-size: 14px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #8b7897;
-      margin-top: 10px;
-    }
-
-    h1 {
-      font-family: 'Pacifico', cursive;
-      font-size: clamp(50px, 10vw, 85px);
-
-      background:
-        linear-gradient(
-          90deg,
-          #ff6fa9,
-          #a084ff,
-          #55c5e8
-        );
-
-      -webkit-background-clip: text;
-      color: transparent;
-
-      margin: 5px 0 12px;
-    }
-
-    .subtitle {
-      font-size: 18px;
-      color: #76657e;
-      margin-bottom: 35px;
-    }
-
-    /* =========================
-       BUTTON
-       ========================= */
-
-    button {
-      border: none;
-
-      padding: 16px 32px;
-
-      border-radius: 50px;
-
-      font-family: 'Poppins', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-
-      cursor: pointer;
-
-      color: white;
-
-      background:
-        linear-gradient(
-          135deg,
-          #ff72aa,
-          #9b82ff
-        );
-
-      box-shadow:
-        0 10px 25px rgba(155, 130, 255, 0.3);
-
-      transition: 0.3s ease;
-    }
-
-    button:hover {
-      transform: translateY(-5px) scale(1.04);
-
-      box-shadow:
-        0 15px 35px rgba(155, 130, 255, 0.4);
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    /* =========================
-       SURPRISE
-       ========================= */
-
-    #surprise {
-      display: none;
-      margin-top: 40px;
-      animation: reveal 1s ease;
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .stars {
-      margin: 25px 0;
-      font-size: 27px;
-      letter-spacing: 10px;
-      color: #a084ff;
-    }
-
-    .message-box {
-      background: rgba(255, 255, 255, 0.68);
-
-      border-radius: 27px;
-
-      padding: 32px;
-
-      box-shadow:
-        0 10px 35px rgba(80, 70, 100, 0.08);
-    }
-
-    .message-box h2 {
-      font-family: 'Pacifico', cursive;
-      color: #9b72c5;
-      font-size: 34px;
-      margin-bottom: 18px;
-    }
-
-    .message-box p {
-      line-height: 1.9;
-      font-size: 16px;
-      color: #62556a;
-    }
-
-    .cute-line {
-      margin-top: 25px;
-
-      font-size: 20px;
-      font-weight: 600;
-
-      color: #e66d9b;
-    }
-
-    /* =========================
-       MUSIC INDICATOR
-       ========================= */
-
-    .music {
-      margin-top: 25px;
-
-      font-size: 14px;
-
-      color: #88758f;
-
-      opacity: 0.9;
-    }
-
-    .music span {
-      display: inline-block;
-
-      animation: musicBeat 1s infinite;
-    }
-
-    @keyframes musicBeat {
-      0%, 100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.3);
-      }
-    }
-
-    /* =========================
-       SIGNATURE
-       ========================= */
-
-    .footer {
-      margin-top: 40px;
-    }
-
-    .from {
-      font-size: 14px;
-      color: #927f99;
-      margin-bottom: 5px;
-    }
-
-    .signature {
-      font-family: 'Pacifico', cursive;
-
-      font-size: 28px;
-
-      background:
-        linear-gradient(
-          90deg,
-          #e66d9b,
-          #9276d8
-        );
-
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    /* =========================
-       CONFETTI
-       ========================= */
-
-    .confetti {
-      position: fixed;
-
-      width: 9px;
-      height: 9px;
-
-      top: -20px;
-
-      z-index: 10;
-
-      animation:
-        fall 4s linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform:
-          translateY(110vh)
-          rotate(720deg);
-      }
-    }
-
-    /* =========================
-       MOBILE
-       ========================= */
-
-    @media (max-width: 600px) {
-
-      .container {
-        padding: 25px 0;
-      }
-
-      .card {
-        padding: 42px 20px;
-      }
-
-      .message-box {
-        padding: 23px;
-      }
-
-      .message-box p {
-        font-size: 15px;
-      }
-
-      .signature {
-        font-size: 25px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Krisha! 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe0eb, #eadfff, #dff7ff);
+  color: #59475f;
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  font-size: 45px;
+  animation: float 5s infinite ease-in-out;
+}
+
+.balloon:nth-child(1) {
+  top: 10%;
+  left: 5%;
+}
+
+.balloon:nth-child(2) {
+  top: 35%;
+  right: 5%;
+  animation-delay: 1s;
+}
+
+.balloon:nth-child(3) {
+  bottom: 10%;
+  left: 8%;
+  animation-delay: 2s;
+}
+
+.balloon:nth-child(4) {
+  bottom: 20%;
+  right: 8%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-25px) rotate(8deg);
+  }
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  text-align: center;
+  padding: 45px 25px;
+  border-radius: 32px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(15px);
+  border: 2px solid white;
+  box-shadow: 0 20px 60px #9e83bb30;
+}
+
+.top {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #987caa;
+  font-weight: 600;
+}
+
+.cake {
+  font-size: 75px;
+  margin: 15px 0;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(40px, 9vw, 75px);
+  line-height: 1.3;
+  background: linear-gradient(90deg, #ff68a4, #a17bea, #55bde1);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.heading {
+  font-size: 19px;
+  font-weight: 700;
+  color: #a477c0;
+  margin: 12px 0;
+}
+
+.intro {
+  max-width: 580px;
+  margin: 15px auto 28px;
+  line-height: 1.9;
+  color: #786a80;
+  font-size: 15px;
+}
+
+.decorations {
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  border-radius: 50px;
+  padding: 16px 30px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(110deg, #ff70a8, #a080ed);
+  box-shadow: 0 10px 25px #b28adf55;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+#surprise {
+  display: none;
+  margin-top: 35px;
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.birthday-banner {
+  background: linear-gradient(120deg, #ffb4d0, #d7c4ff);
+  border-radius: 24px;
+  padding: 25px 15px;
+  margin-bottom: 25px;
+}
+
+.birthday-banner h2 {
+  font-family: 'Pacifico', cursive;
+  color: white;
+  font-size: 32px;
+}
+
+.birthday-banner p {
+  color: white;
+  margin-top: 8px;
+}
+
+.letter {
+  background: rgba(255,255,255,0.85);
+  padding: 30px 24px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px #9e83bb18;
+}
+
+.letter h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 32px;
+  color: #a276c4;
+  margin-bottom: 18px;
+}
+
+.letter p {
+  font-size: 15px;
+  line-height: 2;
+  color: #66586e;
+}
+
+.letter p + p {
+  margin-top: 15px;
+}
+
+.cute {
+  font-size: 19px;
+  font-weight: 700;
+  color: #e46c9b;
+  margin-top: 25px;
+}
+
+.music {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #927c9c;
+}
+
+.signature {
+  margin-top: 35px;
+}
+
+.signature p {
+  font-size: 13px;
+  color: #95829f;
+}
+
+.signature h3 {
+  font-family: 'Pacifico', cursive;
+  font-size: 27px;
+  color: #a477ce;
+  margin-top: 7px;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #a18da9;
+}
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 600px) {
+  .container {
+    padding: 20px 0;
+  }
+
+  .card {
+    padding: 35px 17px;
+  }
+
+  .cake {
+    font-size: 60px;
+  }
+
+  .letter {
+    padding: 23px 17px;
+  }
+
+  .letter p {
+    font-size: 14px;
+  }
+}
+</style>
 </head>
-
 
 <body>
 
-  <!-- Background bubbles -->
+<div class="background">
+  <div class="balloon">🎈</div>
+  <div class="balloon">🎀</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">✨</div>
+</div>
 
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
-  <div class="bubble"></div>
+<audio id="birthdayMusic" loop preload="auto">
+  <source src="latest-punjabi-songs-2026-geet-mp3_QfYJvPUR.mp3"
+  type="audio/mpeg">
+</audio>
 
+<div class="container">
+<div class="card">
 
-  <!-- =========================
-       MUSIC
-       ========================= -->
+  <div class="top">A SPECIAL DAY • A SPECIAL PERSON</div>
 
-  <audio
-    id="birthdayMusic"
-    loop
-    preload="auto">
+  <div class="cake">🎂</div>
 
-    <source
-      src="music1.mp3"
-      type="audio/mpeg">
+  <h1>Happy Birthday</h1>
+  <h1>Krisha!</h1>
 
-  </audio>
+  <div class="heading">
+    🎉 YOUR DAY, YOUR MOMENT! 🎉
+  </div>
 
+  <p class="intro">
+    A day filled with happiness, laughter, beautiful memories
+    and countless reasons to smile.
+    Today, all the celebration is for YOU! 💗
+  </p>
 
-  <!-- =========================
-       MAIN WEBSITE
-       ========================= -->
+  <div class="decorations">
+    🎈 ✨ 🎁 🌸 🎊
+  </div>
 
-  <div class="container">
+  <button id="surpriseButton" onclick="openSurprise()">
+    Open Your Birthday Surprise 🎁
+  </button>
 
-    <div class="card">
+  <div id="surprise">
 
-      <div class="sparkle">
-        ✨
-      </div>
+    <div class="decorations">
+      🎉 🎂 🎀 🎉
+    </div>
 
+    <div class="birthday-banner">
+      <h2>It's Your Special Day! 💗</h2>
+      <p>May your birthday be as wonderful as you are!</p>
+    </div>
 
-      <div class="small">
-        A little surprise for
-      </div>
+    <div class="letter">
 
+      <h2>Hey, Cutie! 🌷</h2>
 
-      <h1>
-        Krisha
-      </h1>
+      <p>
+        Happiest Birthday, Krisha! 🥳
+        I hope your day is filled with endless smiles,
+        happy moments, lots of laughter and memories
+        that you will always cherish.
+      </p>
 
+      <p>
+        May every new year of your life bring exciting
+        opportunities, beautiful surprises and plenty
+        of reasons to be happy. Never stop being your
+        amazing self!
+      </p>
 
-      <div class="subtitle">
-        Because someone as awesome as you deserves
-        a little sparkle 🌷
-      </div>
+      <p>
+        Keep smiling, keep shining and enjoy every
+        little moment because today is all about you.
+        You deserve a birthday full of happiness! 💫
+      </p>
 
-
-      <!-- SURPRISE BUTTON -->
-
-      <button onclick="openSurprise()">
-        Open Your Surprise ✨
-      </button>
-
-
-      <!-- =========================
-           HIDDEN SURPRISE
-           ========================= -->
-
-      <div id="surprise">
-
-
-        <div class="stars">
-          ✦ ✧ ✦ ✧ ✦
-        </div>
-
-
-        <div class="message-box">
-
-          <h2>
-            Hey, Cutie! 🌸
-          </h2>
-
-
-          <p>
-            I hope today brings you a ridiculous amount
-            of smiles, peaceful moments, good memories,
-            and all the little things that make you happy. 💫
-          </p>
-
-
-          <p style="margin-top:15px;">
-
-            Keep being your wonderfully unique self,
-            keep laughing at the random things,
-            and never forget that you can make ordinary
-            moments feel a little more special just by
-            being you. 🌷
-
-          </p>
-
-
-          <div class="cute-line">
-            Stay awesome, Cutie! 💗
-          </div>
-
-        </div>
-
-
-        <!-- MUSIC STATUS -->
-
-        <div class="music">
-          <span>♪</span>
-          A little music for the moment
-          <span>♫</span>
-        </div>
-
-
-        <!-- =========================
-             SIGNATURE
-             ========================= -->
-
-        <div class="footer">
-
-          <div class="from">
-            From someone who calls you cutie
-          </div>
-
-          <div class="signature">
-            by Arnav Ahuja
-          </div>
-
-        </div>
-
-
+      <div class="cute">
+        Once again, Happy Birthday, Cutie! 💕
       </div>
 
     </div>
 
+    <div class="music">
+      🎵 A little birthday soundtrack, just for you 🎵
+    </div>
+
+    <div class="signature">
+      <p>With lots of birthday wishes,</p>
+      <h3>From someone who calls you Cutie</h3>
+      <h3>by Arnav Ahuja</h3>
+    </div>
+
+    <div class="decorations">
+      💗 ✨ 🌸 🎀 ✨ 💗
+    </div>
+
   </div>
 
+  <div class="footer">
+    Made with love and birthday wishes ✨
+  </div>
 
-  <!-- =========================
-       JAVASCRIPT
-       ========================= -->
+</div>
+</div>
 
-  <script>
+<script>
+let opened = false;
 
-    function openSurprise() {
+function openSurprise() {
+  if (opened) return;
 
-      /* Show the surprise */
+  opened = true;
 
-      const surprise =
-        document.getElementById("surprise");
+  const surprise = document.getElementById("surprise");
+  const button = document.getElementById("surpriseButton");
+  const music = document.getElementById("birthdayMusic");
 
-      surprise.style.display = "block";
+  surprise.style.display = "block";
 
+  button.innerText = "Surprise Opened! 💗";
+  button.disabled = true;
 
-      /* =========================
-         START MUSIC
-         ========================= */
+  music.currentTime = 0;
 
-      const music =
-        document.getElementById("birthdayMusic");
+  music.play().catch(() => {
+    document.querySelector(".music").innerText =
+      "Tap the browser's play permission to hear the music 🎵";
+  });
 
-      music.currentTime = 0;
+  createConfetti();
 
-      music.play()
-        .catch(function(error) {
+  setTimeout(() => {
+    surprise.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 200);
+}
 
-          console.log(
-            "Music could not start:",
-            error
-          );
+function createConfetti() {
+  const symbols = ["🎉", "✨", "💗", "🌸", "🎊", "♥"];
 
-        });
+  for (let i = 0; i < 75; i++) {
+    const piece = document.createElement("div");
 
+    piece.className = "confetti";
 
-      /* =========================
-         CONFETTI
-         ========================= */
+    piece.innerText =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-      createConfetti();
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.fontSize = (12 + Math.random() * 15) + "px";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+    piece.style.animationDuration = (3 + Math.random() * 2) + "s";
 
+    document.body.appendChild(piece);
 
-      /* =========================
-         SCROLL TO SURPRISE
-         ========================= */
-
-      setTimeout(function() {
-
-        surprise.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-
-      }, 200);
-
-    }
-
-
-    /* =========================
-       CONFETTI FUNCTION
-       ========================= */
-
-    function createConfetti() {
-
-      const symbols = [
-        "✦",
-        "✧",
-        "♥",
-        "❀",
-        "✿",
-        "★",
-        "♡"
-      ];
-
-
-      for (let i = 0; i < 70; i++) {
-
-        const piece =
-          document.createElement("div");
-
-
-        piece.classList.add("confetti");
-
-
-        piece.innerHTML =
-          symbols[
-            Math.floor(
-              Math.random() * symbols.length
-            )
-          ];
-
-
-        piece.style.left =
-          Math.random() * 100 + "vw";
-
-
-        piece.style.fontSize =
-          (Math.random() * 12 + 8) + "px";
-
-
-        piece.style.animationDuration =
-          (Math.random() * 2 + 3) + "s";
-
-
-        piece.style.animationDelay =
-          Math.random() * 1.5 + "s";
-
-
-        document.body.appendChild(piece);
-
-
-        setTimeout(function() {
-
-          piece.remove();
-
-        }, 5500);
-
-      }
-
-    }
-
-  </script>
+    setTimeout(() => piece.remove(), 6000);
+  }
+}
+</script>
 
 </body>
 </html>
-```
